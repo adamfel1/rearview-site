@@ -36,6 +36,8 @@
       ev.preventDefault();
       const email = input.value.trim();
       if (!emailOk(email)) { say("That doesn't look like an email address.", "err"); input.focus(); return; }
+      const terms = form.querySelector('input[name="terms"]');
+      if (!terms.checked) { say("Please accept the Waitlist Terms and the Waitlist Privacy Notice first.", "err"); terms.focus(); return; }
       if (form.querySelector(".hp").value) { done(); return; } // a bot filled the hidden field
 
       if (!endpoint) {
@@ -67,7 +69,7 @@
 
     function done() {
       form.classList.add("done");
-      say("You're on the list. We'll email you when there's a place in the beta.", "ok");
+      say("You're on the Rearview waitlist. We'll email you when Rearview is ready for you to try on iPhone. Nothing else to do for now.", "ok");
     }
   }
 
