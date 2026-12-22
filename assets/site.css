@@ -124,7 +124,13 @@ a:hover { text-decoration-thickness: 2px; }
 .signup .status { margin: 12px 4px 0; font-size: 15px; min-height: 1.4em; }
 .signup .status.ok { color: #6cd39c; }
 .signup .status.err { color: #ff8a84; }
-.signup.done .row { display: none; }
+.signup .field { display: block; margin: 0 4px 8px; font-size: 15px; color: var(--text2); text-align: left; }
+.signup .agree { display: grid; grid-template-columns: 24px 1fr; gap: 10px; margin: 14px 4px 0; text-align: left; font-size: 14px; line-height: 1.5; color: var(--text2); }
+.signup .agree input { width: 22px; height: 22px; margin: 0; accent-color: var(--amber); }
+.signup .agree a, .trust a { color: inherit; text-decoration: underline; }
+.trust { margin: 0; padding-left: 1.2em; max-width: 760px; font-size: 19px; line-height: 1.6; color: var(--text2); }
+.trust li { margin: 10px 0; }
+.signup.done .row, .signup.done .field, .signup.done .agree { display: none; }
 .signup.done .note { display: none; }
 @media (max-width: 480px) {
   .signup .row { flex-direction: column; border-radius: 22px; padding: 8px; }
@@ -423,3 +429,5 @@ section { position: relative; }
 .doc ul { padding-left: 1.2em; }
 .doc li { margin: 6px 0; }
 .doc .card p { color: var(--text2); }
+
+.controls .wrap-up { grid-column: 1 / -1; }
